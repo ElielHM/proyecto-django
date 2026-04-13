@@ -1,0 +1,28 @@
+{% extends "inicio/encabezado.html" %} {% block titulo %} ELIMINAR {%endblock%}
+{%block imagen%} {%load static%} {%static 'images/home.png'%}{%endblock%}
+
+{%block encabezado%}
+<!-- encabezado -->
+
+<div class="page-header">
+    <div class="page-title">
+        <h3>ELIMINAR COMENTARIO</h3>
+    </div>
+</div>
+<!-- /encabezado -->
+{%endblock%}
+{%block contenido%}
+
+<form method="POST">
+{%csrf_token%}
+<!-- Alerta -->
+ <div class="callout-danger fade in">
+    <h5>Eliminando Comentario</h5>
+    <p>¿estas seguro de que deseas <strong>eliminar</strong> el comentario seleccionado?.</p>
+ </div>
+ <!-- /alerta -->
+  <button type="submit" class="btn btn-danger">si</button>
+  <a href="{%url 'comentarios' %}" class="btn btn-primary">Cancelar</a>
+</form>
+
+{%endblock%}

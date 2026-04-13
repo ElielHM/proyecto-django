@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="GET">
+        Nombre:
+        <input type="text" name="nombre"/>
+        <input type="submit" value="Buscar"/>
+    </form>
+    <h2>Resultado: {{nombre |safe }}</h2>
+    <!-- Busqueda -->
+    <script type="application/javascript">
+        var busqueda = new URLSearchParams (document.location.search);
+        if(busqueda.has("nombre")){
+            document.getElementById("resultado").innerHTML = "resultado:" + busqueda.get("nombre")
+        }
+
+     </script>
+    <!-- Fin de busqueda -->
+</body>
+</html>
