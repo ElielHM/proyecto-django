@@ -1,0 +1,43 @@
+{% extends "inicio/encabezado.html" %} {% block titulo %} COMENTARIO DE CONTACTO {%endblock%}
+{%block imagen%} {%load static%} {%static 'images/home.png'%}{%endblock%}
+{%block tit%}comentariocontacto{%endblock%} 
+
+
+{%block contenido %}
+<!-- Contenido Principal-->
+<div class="page-content">
+  <!--Encabezdo -->
+  <div class="page-header">
+    <div class="page-title">
+      <h3>COMENTARIOS <small>Lista de Comentarios </small></h3>
+    </div>
+  </div>
+  <!-- /Encabezado-->
+
+<!-- /Contenido Principal-->
+<!--tabla de alumnos-->
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Usuario</th>
+      <th>Mensaje</th>
+      <th></th>
+      <td></td>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for comentario in comentarios %}
+    <tr>
+      <td class="text-semmibold"> {{comentario.usuario}}</td>
+      <td class="muted">{{comentario.mensaje}}</td>
+      <td class="text-center"><a href="{%url 'ConsultaIndividual' comentario.id%}">Editar</a></td>
+      <td class="text-center"><a href="{%url 'Eliminar' comentario.id%}">Eliminar</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  
+</table>
+<!--/tabla de alumnos-->
+</div>
+{%endblock%}
